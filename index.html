@@ -1,48 +1,398 @@
-<head> 
-    <meta charset="UTF-8"><!--Acentuação-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--Responsividade-->
-    <title>Marcelo-Vilela-Dev</title>
-    <link rel="stylesheet" href="./assets/css/index-style.css"><!--linkando-CSS-->
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcelo Vilela · Desenvolvedor back-end</title>
+    <meta name="description" content="Desenvolvedor back-end (.NET, Python, AWS) com experiência em produtos com IA: RAG, pipelines de dados e automação. Engenheiro da Computação pelo Inatel.">
+    <meta name="theme-color" content="#550C20">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+    <!-- Prévia do link quando compartilhado (LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Marcelo Vilela · Desenvolvedor back-end">
+    <meta property="og:description" content="APIs, RAG, pipelines de dados e infraestrutura na AWS, em .NET e Python.">
+    <meta property="og:url" content="https://marcelohopv.github.io/marcelo-vilela-dev/">
+    <meta property="og:image" content="https://marcelohopv.github.io/marcelo-vilela-dev/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="assets/css/index-style.css">
+
+    <!-- Aplica tema e idioma salvos antes de desenhar a página -->
+    <script>
+        (function () {
+            var tema = null, idioma = null;
+            try { tema = localStorage.getItem('tema'); idioma = localStorage.getItem('idioma'); } catch (e) {}
+            if (!tema) tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (!idioma) idioma = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+            var html = document.documentElement;
+            html.setAttribute('data-theme', tema);
+            html.setAttribute('data-lang', idioma);
+            html.lang = idioma === 'pt' ? 'pt-BR' : 'en';
+        })();
+    </script>
 </head>
 
 <body>
-    <aside>
-        <div class="profile">
-            <div class="profile-image-container">
-                <img src="assets/images/Marcelo_image.jpg" alt="Marcelo Vilela" class="profile-image">
+    <a class="pular" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+
+    <div class="layout">
+        <aside class="barra">
+            <a class="perfil" href="#inicio">
+                <img src="assets/images/marcelo.jpg" alt="Marcelo Vilela" width="150" height="150">
+                <span class="perfil-texto">
+                    <span class="perfil-nome">Marcelo Vilela</span>
+                    <span class="perfil-cargo"><span lang="pt">Desenvolvedor back-end</span><span lang="en">Back-end developer</span></span>
+                </span>
+            </a>
+
+            <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+            <div class="menu" id="menu">
+                <nav aria-label="Seções">
+                    <ul>
+                        <li><a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a></li>
+                        <li><a href="#experiencia"><span lang="pt">Experiência</span><span lang="en">Experience</span></a></li>
+                        <li><a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a></li>
+                        <li><a href="#competencias"><span lang="pt">Competências</span><span lang="en">Skills</span></a></li>
+                        <li><a href="#formacao"><span lang="pt">Formação e prêmios</span><span lang="en">Education and awards</span></a></li>
+                        <li><a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a></li>
+                    </ul>
+                </nav>
+
+                <div class="menu-rodape">
+                    <div class="botoes">
+                        <button class="botao-barra" type="button" id="botao-idioma">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                            <span lang="pt">English</span><span lang="en">Português</span>
+                        </button>
+                        <button class="botao-barra" type="button" id="botao-tema">
+                            <svg class="icone-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                            <svg class="icone-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                            <span lang="pt">Tema</span><span lang="en">Theme</span>
+                        </button>
+                    </div>
+                    <div class="redes">
+                        <a href="https://github.com/MarceloHOPV" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/marcelo-henrique-de-oliveira-pereira-vilela/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+                        </a>
+                        <a href="mailto:marcelo.hopv@gmail.com" aria-label="E-mail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <h1>Marcelo Vilela</h1>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="pages/about.html">About</a></li>
-                <li><a href="pages/skills.html">Skills</a></li>
-                <li><a href="pages/experiences.html">Experiences</a></li>
-                <li><a href="pages/projects.html">Projects</a></li>
-                <li><a href="pages/certificates.html">Certificates</a></li>
-                <li><a href="pages/education.html">Education</a></li>
-                <li><a href="pages/contact.html">Contact</a></li>
-                <li><a href="assets/pdf/Curriculo-2025-1.pdf">Curriculum</a></li>
-            </ul>
-        </nav>
-    </aside>
-    <main>
-        <button class="botao-tema" onclick="toggleTheme()"><strong>Trocar Tema</strong></button>
-        <div class="content-box">
-            <h1>Hi, I'm Marcelo Vilela</h1>
-            <h2 id="typewriter"></h2>
-            <p class="description">
-                Sou desenvolvedor backend apaixonado por automação, CI/CD e boas práticas de DevOps. Atualmente trabalho com QA, onde busco garantir qualidade de ponta a ponta nos sistemas. Já participei de cinco iniciações científicas e sou monitor (professor assistente) no Instituto Nacional de Telecomunicações — INATEL, onde ensino programação orientada a objetos e algoritmos. Além disso, sou entusiasta de inteligência artificial e desenvolvimento de jogos — áreas que exploro com projetos próprios e participação em game jams.
-            </p>
-            <div class="social-links">
-                <a href="https://github.com/MarceloHOPV" target="_blank">
-                    <img src="assets/images/github.png" alt="Marcelo Vilela" class="github">
-                </a>
-                <a href="https://www.linkedin.com/in/marcelo-henrique-de-oliveira-pereira-vilela/" target="_blank">
-                <img src="assets/images/linkedin.webp" alt="Marcelo Vilela" class="linkedin">
-                </a>
-            </div>
-        </div>
-    </main>
+        </aside>
+
+        <main id="conteudo">
+            <!-- INÍCIO -->
+            <section id="inicio" class="inicio">
+                <p class="status"><span class="ponto" aria-hidden="true"></span><span lang="pt">Aberto a vagas de back-end e IA · remoto, híbrido ou presencial</span><span lang="en">Open to back-end and AI roles · remote, hybrid or on-site</span></p>
+                <p class="ola"><span lang="pt">Olá, eu sou</span><span lang="en">Hi, I'm</span></p>
+                <h1>Marcelo Vilela</h1>
+                <p class="digitando" aria-hidden="true"><span id="typewriter"></span><span class="cursor">_</span></p>
+                <p class="destaque-texto" lang="pt">Desenvolvedor back-end. Construo o que fica por trás da tela em produtos com IA: APIs, RAG, pipelines de dados e infraestrutura na AWS, em .NET e Python. Quando precisa, faço o front também, em Angular.</p>
+                <p class="destaque-texto" lang="en">Back-end developer. I build what sits behind the screen in AI products: APIs, RAG, data pipelines and AWS infrastructure, in .NET and Python. When a feature needs a screen, I build that too, in Angular.</p>
+                <div class="acoes">
+                    <a class="botao principal" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span></a>
+                    <a class="botao" href="assets/pdf/Curriculo_Marcelo_Vilela.pdf" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+                        <span lang="pt">Currículo (PDF)</span><span lang="en">Resume (PDF, in Portuguese)</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SOBRE -->
+            <section id="sobre">
+                <p class="secao-rotulo">// <span lang="pt">sobre</span><span lang="en">about</span></p>
+                <h2><span lang="pt">Um pouco sobre mim</span><span lang="en">A bit about me</span></h2>
+                <div class="sobre">
+                    <div class="sobre-texto">
+                        <p lang="pt">Sou Engenheiro da Computação pelo Inatel e estou fazendo pós-graduação em Arquitetura de Software. Em 1 ano e meio na Von Braun Labs, comecei em QA, passei para o back-end e fui efetivado como desenvolvedor full stack. Trabalhei em cinco produtos, quatro deles com IA no centro.</p>
+                        <p lang="pt">Chamar um modelo é a parte fácil. O difícil é o sistema em volta dele: dados, custo, segurança e observabilidade. É nisso que quero ficar muito bom e, mais pra frente, crescer para a liderança técnica.</p>
+                        <p lang="pt">Fora do trabalho, faço jogos e robôs do zero, e já competi em robótica, programação competitiva e game jams.</p>
+                        <p lang="en">I'm a Computer Engineer from Inatel, now doing a postgraduate degree in Software Architecture. In a year and a half at Von Braun Labs, I started in QA, moved to the back end and was hired full-time as a full stack developer. I worked on five products, four of them built around AI.</p>
+                        <p lang="en">Calling a model is the easy part. The hard part is the system around it: data, cost, security and observability. That's what I want to get really good at, and later grow into technical leadership.</p>
+                        <p lang="en">Outside work, I build games and robots from scratch, and I've competed in robotics, competitive programming and game jams.</p>
+                    </div>
+                    <dl class="fatos">
+                        <div>
+                            <dt><span lang="pt">Onde</span><span lang="en">Where</span></dt>
+                            <dd><span lang="pt">Alfenas, MG · aberto a remoto</span><span lang="en">Alfenas, Brazil · open to remote</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pt">Formação</span><span lang="en">Education</span></dt>
+                            <dd><span lang="pt">Engenharia da Computação, Inatel (2026)</span><span lang="en">Computer Engineering, Inatel (2026)</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pt">Agora</span><span lang="en">Now</span></dt>
+                            <dd><span lang="pt">Pós em Arquitetura de Software</span><span lang="en">Software Architecture postgrad</span></dd>
+                        </div>
+                        <div>
+                            <dt><span lang="pt">Idiomas</span><span lang="en">Languages</span></dt>
+                            <dd><span lang="pt">Português nativo, inglês avançado</span><span lang="en">Native Portuguese, advanced English</span></dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- EXPERIÊNCIA -->
+            <section id="experiencia">
+                <p class="secao-rotulo">// <span lang="pt">experiência</span><span lang="en">experience</span></p>
+                <h2><span lang="pt">Onde trabalhei</span><span lang="en">Where I've worked</span></h2>
+                <ol class="linha-do-tempo">
+                    <li class="cargo">
+                        <div class="cargo-topo">
+                            <h3><span lang="pt">Desenvolvedor Full Stack</span><span lang="en">Full Stack Developer</span></h3>
+                            <span class="cargo-data"><span lang="pt">ago/2026 – nov/2026</span><span lang="en">Aug 2026 – Nov 2026</span></span>
+                        </div>
+                        <p class="cargo-lugar">Von Braun Labs · Campinas, SP <span lang="pt">(remoto)</span><span lang="en">(remote)</span></p>
+                        <ul class="itens" lang="pt">
+                            <li>Implementei a criação dinâmica dos robôs de coleta de dados no AWS Fargate (ECS), acionada pela própria aplicação, num sistema que usa IA para preencher documentos.</li>
+                            <li>Participei do desenvolvimento dos robôs e da infraestrutura em ECS, EKS, EC2 e Fargate Spot, com IAM e CloudWatch.</li>
+                        </ul>
+                        <ul class="itens" lang="en">
+                            <li>Implemented on-demand provisioning of data-collection bots on AWS Fargate (ECS), triggered by the application itself, in a system that uses AI to fill out documents.</li>
+                            <li>Contributed to the bots and to the infrastructure on ECS, EKS, EC2 and Fargate Spot, with IAM and CloudWatch.</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>AWS Fargate</li><li>ECS</li><li>EKS</li><li>IAM</li><li>CloudWatch</li>
+                        </ul>
+                    </li>
+                    <li class="cargo">
+                        <div class="cargo-topo">
+                            <h3><span lang="pt">Estagiário em QA e Desenvolvimento Back-end</span><span lang="en">QA and Back-end Development Intern</span></h3>
+                            <span class="cargo-data"><span lang="pt">mai/2025 – ago/2026</span><span lang="en">May 2025 – Aug 2026</span></span>
+                        </div>
+                        <p class="cargo-lugar">Von Braun Labs · Campinas, SP <span lang="pt">(remoto)</span><span lang="en">(remote)</span></p>
+                        <ul class="itens" lang="pt">
+                            <li>Desenvolvi todo o back-end (APIs REST e regras de negócio) de um sistema de elaboração assistida de documentos com IA generativa treinada pela equipe, e participei do desenvolvimento do RAG.</li>
+                            <li>Construí o pipeline de logs de todos os documentos gerados num sistema de recomendações com IA (Lambda, S3, Glue, Athena, DynamoDB e CloudWatch).</li>
+                            <li>Numa plataforma de análises geradas por IA, atuei como full stack em funcionalidades completas, configurei o Keycloak e implementei o login e a gestão de usuários.</li>
+                            <li>Comecei como QA num sistema de gestão de documentos, validando funcionalidades e reportando defeitos.</li>
+                        </ul>
+                        <ul class="itens" lang="en">
+                            <li>Built the entire back end (REST APIs and business rules) of an AI-assisted document drafting system powered by a generative model trained in-house, and contributed to its RAG pipeline.</li>
+                            <li>Built the logging pipeline for every generated document in an AI recommendation system (Lambda, S3, Glue, Athena, DynamoDB and CloudWatch).</li>
+                            <li>On a platform with AI-generated insights, worked full stack on end-to-end features, set up Keycloak and built login and user management.</li>
+                            <li>Started as QA on a document management system, validating features and reporting defects.</li>
+                        </ul>
+                        <ul class="tags">
+                            <li>.NET</li><li>Python</li><li>FastAPI</li><li>RAG</li><li>Angular</li><li>AWS Lambda</li><li>Keycloak</li>
+                        </ul>
+                    </li>
+                    <li class="cargo">
+                        <div class="cargo-topo">
+                            <h3><span lang="pt">Monitor de graduação</span><span lang="en">Teaching Assistant</span></h3>
+                            <span class="cargo-data">2022 – 2026</span>
+                        </div>
+                        <p class="cargo-lugar">Inatel · Santa Rita do Sapucaí, MG</p>
+                        <p class="cargo-texto" lang="pt">Monitor de Arquitetura de Software, Engenharia de Software, Programação Orientada a Objetos (Java), Algoritmos, Circuitos e Microcontroladores.</p>
+                        <p class="cargo-texto" lang="en">Teaching assistant for Software Architecture, Software Engineering, Object-Oriented Programming (Java), Algorithms, Circuits and Microcontrollers.</p>
+                    </li>
+                    <li class="cargo">
+                        <div class="cargo-topo">
+                            <h3><span lang="pt">Iniciação Científica</span><span lang="en">Undergraduate Research</span></h3>
+                            <span class="cargo-data">2022 – 2025</span>
+                        </div>
+                        <p class="cargo-lugar">Inatel · Santa Rita do Sapucaí, MG</p>
+                        <p class="cargo-texto" lang="pt">Comecei na robótica, no laboratório Robotbulls, e depois fui para visão computacional aplicada ao varejo: algoritmos de reconhecimento de produtos e datasets rotulados publicados, tema do meu TCC.</p>
+                        <p class="cargo-texto" lang="en">Started in robotics at the Robotbulls lab, then moved to computer vision for retail: product recognition algorithms and published labeled datasets, the topic of my thesis.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- PROJETOS -->
+            <section id="projetos">
+                <p class="secao-rotulo">// <span lang="pt">projetos</span><span lang="en">projects</span></p>
+                <h2><span lang="pt">Coisas que construí</span><span lang="en">Things I've built</span></h2>
+                <div class="projetos">
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3>Satisfactory Perfect Calc</h3>
+                            <span class="selo">2026</span>
+                        </div>
+                        <p lang="pt">Calculadora de linhas de produção do jogo Satisfactory. Resolve a árvore de receitas recursivamente e acha o menor número inteiro de máquinas via MMC. 21 rotas REST, 6 tabelas, testes com pytest e tudo em Docker.</p>
+                        <p lang="en">Production-line calculator for the game Satisfactory. It solves the recipe tree recursively and finds the minimum all-integer machine layout with LCM scaling. 21 REST routes, 6 tables, a pytest suite, all in Docker.</p>
+                        <ul class="tags"><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/Satisfactory-Perfect-Calc" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3>Retail Product Datasets</h3>
+                            <span class="selo">2024–2025</span>
+                        </div>
+                        <p lang="pt">Datasets rotulados de visão computacional para reconhecer e classificar produtos no varejo, da minha Iniciação Científica e TCC no Inatel. Aberto a contribuições.</p>
+                        <p lang="en">Labeled computer-vision datasets for recognizing and classifying retail products, from my undergrad research and thesis at Inatel. Open to contributions.</p>
+                        <ul class="tags"><li><span lang="pt">Visão computacional</span><span lang="en">Computer vision</span></li><li>Datasets</li><li>GitHub Actions</li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/retail-product-datasets" target="_blank" rel="noopener">GitHub ↗</a>
+                            <a href="https://marcelohopv.github.io/retail-product-datasets/" target="_blank" rel="noopener">Site ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3><span lang="pt">API de Escala e Ponto</span><span lang="en">Shift and Time Clock API</span></h3>
+                            <span class="selo">2025</span>
+                        </div>
+                        <p lang="pt">Back-end da escala e do ponto dos funcionários da cantina do Inatel, com arquitetura orientada a serviços e princípios SOLID.</p>
+                        <p lang="en">Back end for shift scheduling and time clock of Inatel's cafeteria staff, built with a service-oriented architecture and SOLID principles.</p>
+                        <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SOLID</li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/Gerenciamento_de_Controle_de_Escala_e_Ponto-BackEnd" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3>TD-Game-2D</h3>
+                            <span class="selo"><span lang="pt">em andamento</span><span lang="en">in progress</span></span>
+                        </div>
+                        <p lang="pt">Tower defense com elementos de shooter em Unity, que estou desenvolvendo e mostrando o processo. Inimigos se movem por flow field, com loja de torres, ondas e HUD.</p>
+                        <p lang="en">Tower defense with shooter mechanics in Unity, built in public. Enemies move with a flow field, plus a tower shop, waves and HUD.</p>
+                        <ul class="tags"><li>Unity</li><li>C#</li><li>Game dev</li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/TD-Game-2D" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3>AWS Serverless E-commerce</h3>
+                            <span class="selo"><span lang="pt">em andamento</span><span lang="en">in progress</span></span>
+                        </div>
+                        <p lang="pt">Estudo de arquitetura serverless com AWS CDK em TypeScript: por enquanto, API Gateway com logs de acesso e Lambda. Próximos passos: DynamoDB, SNS, SQS e EventBridge.</p>
+                        <p lang="en">Serverless architecture study with AWS CDK in TypeScript: API Gateway with access logs and Lambda so far. Next: DynamoDB, SNS, SQS and EventBridge.</p>
+                        <ul class="tags"><li>AWS CDK</li><li>TypeScript</li><li>Lambda</li><li>API Gateway</li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/Serverless-TypeScript-na-AWS-CDK-AWS-Lambda-DynamoDB-SNS-SQS-S3-EventBridge-e-API-Gateway" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="projeto">
+                        <div class="projeto-topo">
+                            <h3>MoviHands-Assist</h3>
+                            <span class="selo">FETIN 2023</span>
+                        </div>
+                        <p lang="pt">Projeto de tecnologia assistiva para pessoas com hemiparesia (fraqueza nos braços e mãos), com circuitos analógicos, digitais e Arduino. Apresentado na FETIN, a feira de tecnologia do Inatel.</p>
+                        <p lang="en">Assistive technology project for people with hemiparesis (weakness in arms and hands), built with analog and digital circuits and Arduino. Presented at FETIN, Inatel's technology fair.</p>
+                        <ul class="tags"><li>C++</li><li>Arduino</li><li><span lang="pt">Eletrônica</span><span lang="en">Electronics</span></li></ul>
+                        <div class="projeto-links">
+                            <a href="https://github.com/MarceloHOPV/MHA---MoviHands-Assist" target="_blank" rel="noopener">GitHub ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- COMPETÊNCIAS -->
+            <section id="competencias">
+                <p class="secao-rotulo">// <span lang="pt">competências</span><span lang="en">skills</span></p>
+                <h2><span lang="pt">Com o que eu trabalho</span><span lang="en">What I work with</span></h2>
+                <div class="competencias">
+                    <div class="grupo">
+                        <h3>Back-end</h3>
+                        <ul class="chips"><li>C#</li><li>.NET / ASP.NET Core</li><li>Entity Framework</li><li>Python</li><li>FastAPI</li><li>APIs REST</li><li><span lang="pt">Microsserviços</span><span lang="en">Microservices</span></li><li>Keycloak</li></ul>
+                    </div>
+                    <div class="grupo">
+                        <h3><span lang="pt">IA</span><span lang="en">AI</span></h3>
+                        <ul class="chips"><li><span lang="pt">IA generativa</span><span lang="en">Generative AI</span></li><li>LLM</li><li>RAG</li><li><span lang="pt">Visão computacional</span><span lang="en">Computer vision</span></li><li><span lang="pt">Datasets rotulados</span><span lang="en">Labeled datasets</span></li></ul>
+                    </div>
+                    <div class="grupo">
+                        <h3>Cloud e DevOps</h3>
+                        <ul class="chips"><li>AWS Lambda</li><li>ECS / Fargate</li><li>EKS</li><li>S3</li><li>DynamoDB</li><li>Glue / Athena</li><li>CloudWatch</li><li>IAM</li><li>Docker</li><li>GitHub Actions</li><li>Jenkins</li></ul>
+                    </div>
+                    <div class="grupo">
+                        <h3>Front-end</h3>
+                        <ul class="chips"><li>Angular</li><li>TypeScript</li><li>RxJS</li><li>React</li><li>HTML / CSS</li></ul>
+                    </div>
+                    <div class="grupo">
+                        <h3><span lang="pt">Bancos de dados</span><span lang="en">Databases</span></h3>
+                        <ul class="chips"><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>MongoDB</li><li>SQLite</li></ul>
+                    </div>
+                    <div class="grupo">
+                        <h3><span lang="pt">Qualidade e ferramentas</span><span lang="en">Quality and tools</span></h3>
+                        <ul class="chips"><li><span lang="pt">Testes unitários e de integração</span><span lang="en">Unit and integration tests</span></li><li>xUnit</li><li>Jasmine</li><li>Cypress</li><li>Postman</li><li>Git</li><li>Jira</li><li>Scrum</li><li>Claude Code</li><li>Unity</li></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMAÇÃO E PRÊMIOS -->
+            <section id="formacao">
+                <p class="secao-rotulo">// <span lang="pt">formação</span><span lang="en">education</span></p>
+                <h2><span lang="pt">Formação e prêmios</span><span lang="en">Education and awards</span></h2>
+                <div class="formacao">
+                    <div class="cartao">
+                        <h3><span lang="pt">Formação</span><span lang="en">Education</span></h3>
+                        <ul class="lista">
+                            <li>
+                                <strong><span lang="pt">Pós-graduação em Arquitetura de Software</span><span lang="en">Postgraduate degree in Software Architecture</span></strong>
+                                <span class="meta"><span lang="pt">Em andamento, desde 2026</span><span lang="en">In progress, since 2026</span></span>
+                            </li>
+                            <li>
+                                <strong><span lang="pt">Bacharelado em Engenharia da Computação</span><span lang="en">Bachelor's in Computer Engineering</span></strong>
+                                <span class="meta">Inatel · 2021 – 2026</span>
+                                <span class="meta"><span lang="pt">TCC em visão computacional aplicada ao varejo</span><span lang="en">Thesis on computer vision for retail</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="cartao">
+                        <h3><span lang="pt">Prêmios e competições</span><span lang="en">Awards and competitions</span></h3>
+                        <ul class="lista">
+                            <li>
+                                <strong><span lang="pt">Carta Magna de excelência acadêmica</span><span lang="en">Carta Magna academic excellence award</span></strong>
+                                <span class="meta">Inatel · 2023</span>
+                            </li>
+                            <li>
+                                <strong><span lang="pt">1º e 2º lugar na IRON CUP, mini sumô autônomo</span><span lang="en">1st and 2nd place at IRON CUP, autonomous mini-sumo</span></strong>
+                                <span class="meta">Robocore · 2022</span>
+                            </li>
+                            <li>
+                                <strong><span lang="pt">2º lugar na Competição de Programação de Jogos (CPG)</span><span lang="en">2nd place at the Game Programming Competition (CPG)</span></strong>
+                                <span class="meta">Inatel · 2025</span>
+                            </li>
+                            <li>
+                                <strong>Runibot 2023</strong>
+                                <span class="meta"><span lang="pt">Colômbia · equipe Robotbulls</span><span lang="en">Colombia · Robotbulls team</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTATO -->
+            <section id="contato">
+                <div class="contato">
+                    <p class="secao-rotulo">// <span lang="pt">contato</span><span lang="en">contact</span></p>
+                    <h2><span lang="pt">Vamos conversar?</span><span lang="en">Let's talk</span></h2>
+                    <p lang="pt">Estou aberto a vagas de back-end e IA, remoto, híbrido ou presencial. O caminho mais rápido é o e-mail ou o LinkedIn.</p>
+                    <p lang="en">I'm open to back-end and AI roles, remote, hybrid or on-site. Email or LinkedIn is the fastest way to reach me.</p>
+                    <div class="acoes">
+                        <a class="botao principal" href="mailto:marcelo.hopv@gmail.com">marcelo.hopv@gmail.com</a>
+                        <button class="botao" type="button" id="copiar-email" data-email="marcelo.hopv@gmail.com"><span lang="pt">Copiar e-mail</span><span lang="en">Copy email</span></button>
+                        <a class="botao" href="https://www.linkedin.com/in/marcelo-henrique-de-oliveira-pereira-vilela/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="botao" href="https://github.com/MarceloHOPV" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="rodape">
+                <span>© <span id="ano">2026</span> Marcelo Vilela</span>
+                <a href="#inicio"><span lang="pt">Voltar ao topo</span><span lang="en">Back to top</span></a>
+            </footer>
+        </main>
+    </div>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
     <script src="assets/js/index.js"></script>
 </body>
+</html>
